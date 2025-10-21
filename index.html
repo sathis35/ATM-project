@@ -1,0 +1,135 @@
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Scanner;
+
+
+ class Atm{
+		private double balance;
+		private double withdraw;
+		private double deposite;
+		
+		public Atm() {
+	}
+		public void setbalance(double balance) {
+			this.balance=balance;
+		}
+		public double getbalance() {
+			return this.balance;
+		}
+		public void setwithdraw(double withdraw) {
+			this.withdraw=withdraw;
+		}
+		public double getwithdraw() {
+			return this.withdraw;
+		}
+		public void setdeposite(double deposite) {
+			this.deposite=deposite;
+		}
+		public double getdeposite() {
+			return this.deposite;
+		}
+		
+	}	
+	
+	 interface atmoper{
+		public void viewbalance();
+		public void withdraw(double witamt);
+		public void deposite(double depamt);
+		public void ministmt();
+	}
+	
+	 class atmoperation implements atmoper{
+		Atm atm=new Atm();
+	Map<Double,String> ministmt=new HashMap<>();
+		public void viewbalance() {
+			System.out.println("balance"+atm.getbalance());
+		}
+		public void withdraw(double witamt) {
+			if(witamt%500==0) {
+			if(witamt<=atm.getbalance()) {
+				ministmt.put(witamt, "withdrawn amount");
+			System.out.println("withdrae amt"+witamt);
+			atm.setbalance(atm.getbalance()-witamt);
+			viewbalance();
+			
+		}
+			else {
+				System.out.println("Insufficient balance");
+			}
+		}
+			else {
+				System.out.println("please enter the amount like multiple of 500");
+			}
+		}
+		public void deposite(double depamt) {
+			ministmt.put(depamt, "deposited amt");
+			System.out.println(depamt+"deposited amt");
+			atm.setbalance(atm.getbalance()+depamt);
+			viewbalance();
+		}
+		public void ministmt() {
+			for(Map.Entry<Double,String> m:ministmt.entrySet()) {
+				System.out.println(m.getKey()+" "+m.getValue());
+			}
+		}
+	}
+
+		public class ATM_proj {
+	public static void main(String[]args) {
+		atmoperation op=new atmoperation();
+		int Atm_number=123456;
+		int Atm_pin=123;
+		Scanner sc=new Scanner(System.in);
+		System.out.println("welcom our Atm machine ");
+		System.out.println("Enter the number");
+		int atmno=sc.nextInt();
+		System.out.println("Enter th pin");
+		int atmpin=sc.nextInt();
+		
+
+		if((Atm_number==atmno) && (Atm_pin==atmpin) ) {
+			while(true) {
+				System.out.println("1.view balance available\n2 2.withdraw\n3 3.deposite\n4 4.show mini statement\n5.exit");
+				int n=sc.nextInt();
+				if(n==1) {
+					op.viewbalance();
+			}
+				else if(n==2) {
+					System.out.println("Enter the withdraw amt");
+				   double witamt=sc.nextDouble();
+				   op.withdraw(witamt);
+				}
+				else if(n==3) {
+					System.out.println("Enter the deposite amt");
+					double depamt=sc.nextDouble();
+					op.deposite( depamt);
+					
+				}
+				else if(n==4) {
+					op.ministmt();
+				}
+		       else if(n==5) {
+		    	   System.out.println("take your atm machine");
+		    	   System.exit(0);
+		       }
+		       else {
+		    	   System.out.println("please correct choice");
+		       }
+		       }
+			
+			//System.exit();
+		}
+			
+		
+	}
+	}
+
+	
+	
+	
+
+		
+																																																																																																																																																							
+
+
